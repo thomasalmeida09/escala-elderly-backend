@@ -1,19 +1,10 @@
 package com.escalaelderly.api;
 
-public class Cuidador {
-    
-    private Long id;
-    private String nome;
-    private String status;
-
-    // JEITO MAIS SIMPLES: Nomes diferentes no parêntese
-    public Cuidador(Long idNovo, String nomeNovo, String statusNovo) {
-        id = idNovo;         // id recebe idNovo
-        nome = nomeNovo;     // nome recebe nomeNovo
-        status = statusNovo; // status recebe statusNovo
-    }
-
-    public Long getId() { return id; }
-    public String getNome() { return nome; }
-    public String getStatus() { return status; }
-}
+/** Contrato canônico do Cuidador (ADR-012), igual ao src/types/cuidador.ts do frontend. */
+public record Cuidador(
+        Long id,
+        String nome,
+        StatusCuidador status,
+        String turno,
+        String quarto,
+        String telefone) {}
